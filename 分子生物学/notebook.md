@@ -3081,10 +3081,61 @@ DNA甲基化的分布：
 
 ![](155.png)
 
-染色体疆域(chromosome territories)——具有功能意义的细胞核空间结构
+*染色体疆域(chromosome territories)——具有功能意义的细胞核空间结构*
 
 use laser to first induce genome damage
 1. CT model: predict damage only localized to a small subset of chromosomes
 2. Random model: predict damage only distributed on many chromosomes
+
+### Gene Control and Chromosome Structure
+
+*绝缘区域（Insulated Neighborhood）：是基因表达调控的基本结构和功能单位, 绝缘区域是由 CTCF–CTCF 同源二聚体形成、同时有 Cohesin 结合，并且包含至少一个基因的 DNA 环状结构*
+
+增强子与启动子之间的相互作用被限制在绝缘区域内部
+> - 利用CRISPR敲除绝缘区域可以影响附近的基因的表达
+> - 绝缘区域的突变可能会出现在肿瘤细胞中，让原癌基因激活
+
+表观遗传阅读蛋白促进增强子与启动子之间的相互作用
+
+- 增强子
+- 绝缘子
+- 染色质结构组织蛋白：Cohesin和CTCF
+  - 其实就是二者相互配合然后把染色质挤出来一个环
+  - Cohesin既存在于增强子–启动子形成的染色质环中，也存在于 CTCF 的结合位点
+  - CTCF 是一种含有 11 个锌指结构的蛋白质，能够结合 CCCTC 序列基序，并可形成同源二聚体
+  
+![](156.png)
+
+![](157.png)
+
+增强子和启动子之间的关系：
+- linear proximity
+- 3D proximity
+  - 多个疾病相关遗传变异位于增强子簇中，并对靶基因的表达调控产生协同效应
+
+染色体的结构单位（TADs）含有多个绝缘区域
+
+![](158.png)
+
+利用3C,4C,5C,Hi-C等技术捕获染色体的结构
+
+在不同的细胞中染色质相关的TAD domain的结构都比较相似，然而，TAD 内部及不同 TAD 之间的染色质相互作用仍可发生动态变化，从而参与细胞类型特异性的基因表达调控
+
+利用 Cohesin ChIA-PET 技术，以 4 kb 的分辨率鉴定基因组的空间结构
+
+![](159.png)
+
+Hi-C 与 Cohesin ChIA-PET 均可用于鉴定 TAD，并获得相似的结构和边界
+
+TAD 并不是一个简单的、独立的染色质环，而是主要由多个绝缘区域共同组织形成的高级染色质结构
+
+![](160.png)
+
+Chromosome territory 
+- 利用 FISH 技术观察染色体领地
+- 染色体领地是细胞核的基本组织单位
+  - 染色体在细胞核内具有偏好的空间位置
+  - 不同细胞类型之间存在差异
+  - 染色体不仅具有独立的领地，而且领地在细胞核中的位置及邻近关系也具有一定的组织规律
 
 ## 转录后水平的调控
