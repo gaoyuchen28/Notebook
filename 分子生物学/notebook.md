@@ -3139,3 +3139,151 @@ Chromosome territory
   - 染色体不仅具有独立的领地，而且领地在细胞核中的位置及邻近关系也具有一定的组织规律
 
 ## 转录后水平的调控
+
+### RNA silencing
+
+**Short interfering RNA (siRNA)**
+
+siRNA的发现：证明双链RNA才是RNAi的诱导因素
+> base on线虫的研究，他们将不同形式的 RNA 注射到亲代线虫体内，再通过 In situ hybridization（原位杂交）检测子代胚胎中的内源 mex-3 mRNA 水平。
+
+- Stoichiometric interference（化学计量式干扰）： 反义 RNA 通过碱基互补配对与目标 mRNA 结合，从而抑制其功能。一个反义 RNA 分子只能同时抑制一个 mRNA 分子，因此需要大量反义 RNA 才能实现高效的基因沉默。
+- Catalytic interference（催化式干扰）： 双链 RNA 被加工为 siRNA，并与 Argonaute 蛋白形成 RISC 复合体。具有切割活性的 RISC 在切割目标 mRNA 后可以被重复利用，继续识别并降解其他目标 mRNA，因此少量 siRNA 即可产生显著的基因沉默效果。
+- Amplification mechanism（扩增机制）： 初级 siRNA 识别目标 mRNA 后，招募 RNA 依赖的 RNA 聚合酶（RdRP），以目标 RNA 为模板合成大量次级 siRNA，进一步抑制目标基因的表达，从而实现 RNA 干扰信号的扩增。该机制主要存在于线虫、植物等生物中。
+
+**RNA interference的全流程**
+
+![](161.png)
+
+RISC: RNA-induced silencing complex
+
+1. dsRNA 切割： Dicer 将长双链 RNA 切割为约 21–23 nt 的 siRNA
+2. RISC 组装： siRNA 装载至 Argonaute 蛋白，移除乘客链，保留引导链，形成活化的 RISC。
+3. 靶标识别： 引导链通过碱基互补配对识别目标 mRNA。
+4. 切割与降解： Argonaute 切割目标 mRNA，随后 RNA 片段被进一步降解，实现基因沉默。
+5. 循环利用： RISC 释放降解产物，继续识别和切割其他目标 mRNA，实现催化式干扰。
+
+dsRNA的来源：
+1. 病毒来源
+2. 基因组重复序列
+3. 反式作用 siRNA
+4. 天然正义－反义 RNA 双链
+5. 转基因来源
+
+小干扰RNA，siRNA
+- siRNA是引发RNAi的充分必要条件，并且为Dicer的产物
+- 有以下的结构特点：
+  - 19-nt 双链
+  - 2-nt 3’末端突出
+  - 5’-磷酸基
+  - 3’-OH: 在动物中3’ OH被阻碍后便失去活性，植物siRNAs 3’甲基化可能保护或稳定了siRNA分为引导链与乘客链（Guide vs passenger strands）具有双链的不对称性
+
+
+## DNA损伤修复与人类疾病
+
+DNA修复和癌症有非常相关的联系
+- 癌症的本质就是基因突变，突变是损伤来源的
+- 人类细胞中有保护机制来应对频繁的DNA损伤：联合DNA复制, 基因转录, DNA修复和细胞周期检查点
+- DNA修复基因突变引起的癌症倾向遗传病：遗传性乳腺癌，范科尼贫血症(Fanconi anemia)，布卢姆氏综合症(Bloom's syndrome)
+- 突变率越高，反而容易生长越快，基因组稳定性维护的一些pathway被破坏，导致这些突变细胞在生长中产生优势
+
+癌症治疗与DNA损伤也有密切的联系
+- 对于大部分生长快速的癌细胞，对于DNA损伤敏感（影响DNA的复制与分离）
+- X-ray，化疗药物，副作用高，但仍然是最主要的治疗方法
+
+新型癌症治疗药物的发展
+- 抑制某些DNA修复途径，引起DNA破坏
+- eg: Inhibitors of PARP1, MGMT, CHK1 and CHK2
+  - 合成致死：DNA修复途径具有冗余，但是癌症细胞里会有缺失，所以我们就抑制掉缺失的同类型的pathway,肿瘤细胞就死了，正常的细胞还活着
+
+DNA损伤修复与衰老
+- 自然损伤，比如说太阳光照射
+- 遗传性的：Progeroid syndromes（早衰）
+
+> Werner syndrome WRN（DNA解旋酶发生突变），导致后期衰老进程加速
+>
+> Hutchinson-Gliford prgeria LMNA（核纤层蛋白发生突变）: 在发育的过程中衰老
+
+DNA损伤修复与神经退行性疾病
+
+![](162.png)
+
+DNA损伤修复与免疫
+- 免疫球蛋白基因重排的过程如果受到影响，就不会产生正常的抗体
+
+DNA损伤与生长和贫血
+- 正在生长中的细胞对于DNA损伤更加敏感
+
+DNA损伤发生的原因
+- DNA分子的自发性损伤
+  - 每个配子细胞内单个基因的突变发生率为1X10-4到1X10-6
+  - 也会有一些自发性的化学变化：碱基的异构互变，碱基的脱氨基作用，脱嘌呤与脱嘧啶，碱基修饰与链断裂
+- 物理因素引起的DNA损伤
+  - 紫外线引起DNA损伤会导致DNA链内形成交联TT二聚体
+  - 电离辐射引起DNA的断裂：宇宙射线，矿物质，空气中的稀有气体
+- 化学因素引起的DNA损伤
+  - 烷化剂对DNA的损伤：碱基甲基化：G-C变A-T；碱基脱落；DNA链断裂；DNA链交联
+  - 碱基类似物、修饰剂对DNA的损伤
+  - 其它化学物质对DNA的损伤：亚硝酸盐：C->U、羟胺:T->C
+
+
+DNA的直接修复
+- DNA光解酶（Photolyase）修复UV照射后形成的交联产物
+- O6-甲基转移酶（O6-methylguanine methyltransferase,  MGMT）使O6-甲基化鸟嘌呤恢复成鸟嘌呤
+- 紫外线（UV）照射使同一条 DNA 链上相邻的两个胸腺嘧啶（T）形成共价连接，产生胸腺嘧啶二聚体（Thymine dimer），导致 DNA 双螺旋结构扭曲，阻碍复制和转录。
+- DNA 光裂合酶利用可见光提供的能量，直接断开紫外线诱导的嘧啶二聚体中的异常共价键，使受损 DNA 恢复正常结构的过程
+> DNA 光裂合酶
+> - 广泛存在于微生物，动物以及植物中
+> - 人类等胎盘哺乳动物缺乏具有 DNA 修复活性的光裂合酶，因此不能进行经典的光复活修复，而主要依靠核苷酸切除修复（Nucleotide excision repair，NER）修复紫外线诱导的嘧啶二聚体
+
+烷基化损伤修复
+- O6-甲基转移酶，进行的是suicide DNA repair
+
+![](163.png)
+
+- 氧化去甲基化酶: AlkB family，有些针对DNA去甲基化，有些针对RNA去甲基化
+
+![](164.png)
+
+- 其他的去甲基化修复通路：
+
+![](165.png)
+
+DNA的碱基切除修复
+- DNA的碱基切除修复（Base excision repair, BER）主要修复可能引起错配以及DNA链断裂的错误碱基。
+
+DNA的核苷酸切除修复
+- 核苷酸切除修复（Nuleotide excision repair, NER）负责修复能够 导致链间无法形成氢键，以至于DNA双螺旋结构无法形成的核苷酸损伤。比如Bulky base addutcts,UVphoto-products
+- NER信号通路蛋白的突变也会导致多种疾病的发生：XPA-XPG以及Polh的突变会导致着色性干皮病。CSA,CSB,XPB,XPD,XPG的突变会导致柯凯恩氏综合症。主要表现为早衰、心血管疾病、精神发育迟滞、中风等。
+
+DNA的错配修复
+- DNA的错配修复（Mismatch repair, MMR）主要修复碱基错配的DNA以及复制过程中产生的插入和缺失
+- 需要识别新合成的链，细菌中通过看是否被甲基化
+
+![](166.png)
+
+- 3'或者5'外切酶延伸到mismatch的地方，然后重新修复
+
+![](167.png)
+
+DNA 修复缺陷导致多种先天性疾病的发生
+- MMR通路蛋白,会产生Lynch综合症，即遗传性非息肉病性结直肠癌,这是第一个发现
+> 也有合成致死的一个治疗方案，就是靶向werner的通路
+
+跨损伤合成修复机制
+- 跨损伤合成修复机制（Trans-lesion bypass mechanisms）是一种较新发现的DNA损伤应答方式。当复制叉处的DNA出现损伤的时候，细胞启动TLS使DNA聚合酶跳过损伤位点完成DNA的复制。
+- 会主动引入一些突变，进行取舍，避免复制暂停带来的后果，把polIII换成一个保真性差一点的酶
+
+![](168.png)
+
+非同源末端连接修复
+- 非末端同源重组修复（Non-homologous end-joining, NHEJ）是DNA双链断裂后的一种修复方式，这种修复方式因为不涉及同源DNA链的参与，其修复结果是倾向于错误发生的。
+- NHEJ会造成indel（insertion &deletion）。是基因组Editing（Knockout）可行的原理之一
+
+同源重组修复
+- 同源重组修复（Homologous recombination，HR）是DNA双链断裂后精确修复断裂DNA的一种修复方式。
+- 也有可能出现一些问题，比如说这个重复区可能导致基因重排
+
+![](169.png)
+
+![](170.png)
