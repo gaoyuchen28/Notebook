@@ -3178,6 +3178,186 @@ dsRNA的来源：
   - 5’-磷酸基
   - 3’-OH: 在动物中3’ OH被阻碍后便失去活性，植物siRNAs 3’甲基化可能保护或稳定了siRNA分为引导链与乘客链（Guide vs passenger strands）具有双链的不对称性
 
+siRNA是Dicer作用的产物
+- Dicer属于是RNase III的class III中的家族，RNase III 是一类对双链 RNA（dsRNA）具有特异性的 RNA 内切酶
+- Dicer里面具有PAZ domain,然后这个domain里具有一个特殊的结合口袋，恰好能够容纳 siRNA 的 2 nt 3′ 突出末端
+- PAZ 结合口袋与突出末端的碱基之间不存在明显的序列特异性相互作用
+- Dicer 的催化切割模型：
+  1. 末端识别： PAZ 结构域识别并结合双链 RNA 末端的 2 nt 3′ 突出序列，将 RNA 固定
+  2. 距离测量： PAZ 结构域与 RNase III 催化中心之间具有相对固定的空间距离，对应约 22 nt 的 RNA 长度，这被称为分子尺机制
+  3. 双链切割： 两个 RNase III 结构域（IIIa 和 IIIb）形成假二聚体（Pseudo-dimer），分别水解两条 RNA 链上的磷酸二酯键
+  4. siRNA 形成： 两条 RNA 链的切割位置相互错开 2 nt，因此产生具有 2 nt 3′ 突出末端的小 RNA
+- 分子尺（PAZ 结构域与 RNase III 结构域之间的距离为 65 Å，恰好对应 RNA 中 25 个碱基对所占据的长度。）
+
+![](171.png)
+
+RNA silenicing 蛋白种类
+- RNaseIII Proteins: Dicer-1, Dicer-2, Drosha
+- dsRNA-Binding Domain Proteins: R2D2, Pasha, Loquacious
+- Argonaute Proteins: Argonaute-1, Argonaute-2,Argonaute-3, Piwi, Aubergine
+
+Argonaute（Ago）蛋白
+- MID 固定 5′ 端，确定引导链的起始位置
+- PAZ 固定 3′ 端，辅助稳定引导链。
+- PIWI 催化切割目标 mRNA
+
+Loading & activation of siRNA
+- Dicer-2 与 R2D2 形成异源二聚体，结合 siRNA
+- R2D2 结合双链稳定性较高的一端(GC)，Dicer-2 结合稳定性较低的一端(AT)
+- 5′ 端稳定性较低的 RNA 链被优先选为引导链，另一条链作为乘客链被移除
+- 引导链与 Argonaute 结合，形成活化的 RISC
+- 具有切割活性的 Argonaute 蛋白通过 PIWI 结构域切割乘客链，乘客链随后解离并被降解，引导链则保留在 Argonaute 中，形成成熟的 RISC
+
+![](172.png)
+
+切割酶催化机制,活化的 RISC 如何识别并切割目标 mRNA
+- 引导链固定：Argonaute 通过 MID/PIWI 结构域固定 siRNA 引导链的 5′ 端，通过 PAZ 结构域固定其 3′ 端
+- 种子区域识别：引导链靠近 5′ 端的第 2–8 位核苷酸构成种子区域，首先与目标 mRNA 发生碱基互补配对，实现初步靶标识别。
+- 配对延伸：碱基配对从种子区域逐渐向引导链的 3′ 端延伸，使目标 mRNA 与引导链形成高度互补的双链结构，并促进 Argonaute 发生构象变化
+- 靶标切割：Argonaute 的 PIWI 结构域具有类似 RNase H 的催化活性，切割目标 mRNA 中与引导链第 10、11 位核苷酸相对应的位置之间的磷酸二酯键
+
+![](173.png)
+
+切割位点： Argonaute 的 PIWI 结构域切割目标 mRNA 中与 siRNA 引导链从 5′ 端数起第 10 和第 11 位核苷酸相对应的磷酸二酯键
+
+Ago2本身具有切割目标 mRNA 的催化活性，并且这种活性依赖 siRNA 和 Mg2+
+
+siRNA 信号的扩增与传播
+- Dicer 切割： 初始 dsRNA 被 Dicer 加工为初级 siRNA
+- 双链解离： 在 Argonaute 的参与下，移除乘客链，保留引导链
+- 引物形成： 在图示模型中，siRNA 与目标 mRNA 互补配对，作为 RNA 合成的引物
+- dsRNA 合成： RNA 依赖的 RNA 聚合酶（RdRP）以目标 mRNA 为模板合成互补 RNA，形成新的双链 RNA
+- 信号扩增： 新形成的 dsRNA 再次被 Dicer 切割，产生大量次级 siRNA，进一步增强基因沉默
+
+![](174.png)
+
+RdRP--RNA依赖的RNA聚合酶
+- 以RNA为模板产生RNA
+- 与RNA病毒编码的RdRP 基本没有同源性
+- 在果蝇和哺乳动物基因组中不存在，主要存在在植物、酵母、线虫中
+- 是产生次级小干扰RNA的放大效应的主要因子
+
+异常情况：额外导入一个基因，反而使这个基因的表达量下降
+- 正常情况：正常 mRNA 有帽子和 poly(A) 尾的保护，不容易触发 RNAi
+- 触发沉默：转基因产生异常 RNA，RdRP 将其变成双链 RNA，Dicer 再将其切割成 siRNA
+- 共抑制：这些 siRNA 不仅能引导降解转基因的 mRNA，还能识别并沉默具有相同序列的内源 mRNA。RdRP 进一步放大这一效果
+
+RNAi 的沉默信号不仅能够在一个细胞内发挥作用，还能够传播到其他细胞，甚至整个植物
+
+非细胞自主(non-cell autonomous)的RNA沉默与系统性(systemic)RNA沉默
+- RNAi 作用可以向其它细胞传递，因此受到其他细胞或组织传来的小RNA的抑制成为非细胞自主的RNA沉默，可以分为两类：
+- 细胞与细胞间的传递：包括近程与远程两种
+- 系统性传递：通过传输器官（如韧皮部）在不同组织间广泛传播。
+
+short-range and long-range cell-to-cell movement of RNA silencing in plants
+- 短距离传播：DCL4 产生的 21 nt 初级 siRNA 通过胞间连丝进入相邻细胞。由于没有信号扩增，siRNA 浓度随传播距离增加而降低，因此只能传播几个细胞
+- 长距离传播：初级 siRNA 进入相邻细胞后，RDR6 合成新的 dsRNA，再由 DCL4 切割产生大量次级 siRNA。通过不断扩增沉默信号，可以传播至数十个细胞之外
+
+RNAi的生物学意义：
+- 保护基因组免受外源核酸侵入
+- 维持基因组稳定
+- 参与基因表达调控
+
+**保护基因组免收外源核酸侵入**
+- 病毒感染产生的双链 RNA 被 Dicer 加工为病毒来源的 siRNA（vsiRNA），进而引导 RISC 降解病毒 RNA，抑制病毒感染。
+- 病毒进化出了 VSR，用于抑制宿主的 RNAi 途径。
+
+![](175.png)
+
+**维持基因组稳定**
+
+RNA-directed DNA Methylation (RdDM)
+- RdDM主要通过siRNA介导相同DNA序列发生重新甲基化而实现转录水平的基因沉默，主要发生在植物中
+- 生物意义是阻抑不必要基因和有害基因(尤其是transposons)的表达，对维护基因组的稳定至关重要。
+> 1. dsRNA 形成： 基因组反向重复序列转录形成双链 RNA，或者由 RDR2 合成互补 RNA，形成 dsRNA。
+> 2. siRNA 产生： DCL3 将 dsRNA 切割为 24 nt 的 siRNA。
+> 3. 靶标识别： 24 nt siRNA 与 AGO4 结合，引导复合体定位到相应的基因组区域。
+> 4. DNA 甲基化： 招募 DNA 甲基转移酶 DRM2，建立新的 DNA 甲基化修饰（De novo methylation）。
+> 5. 基因沉默： 形成抑制性的染色质环境，抑制转座子及重复序列的转录。
+
+植物中具有两种特有的RNA聚合酶
+- Pol IV 转录： 将转座子和重复 DNA 序列转录为 siRNA 的前体 RNA
+- Pol V 转录与靶标识别： Pol V 在靶 DNA 区域转录产生非编码 RNA，siRNA 通过碱基互补配对识别该 RNA，使 AGO4-RISC 定位到靶 DNA 区域
+
+piRNA-mediated RNAi
+- piRNA 的主要功能是抑制转座子的活动，维持基因组稳定性
+- 初级加工（Primary processing）： Pol II 转录 piRNA clusters 产生单链 RNA 前体，经 Zuc 切割、Piwi/Aub 装载、3′ 端修剪和 Hen1 甲基化，形成成熟 piRNA。
+- 次级扩增（Secondary amplification）： Aub 与 Ago3 交替切割正义和反义 RNA，利用切割产物生成新的 piRNA，通过 Ping-pong cycle 实现循环扩增。
+- 通过转座子 RNA 降解和 H3K9me3 介导的异染色质形成抑制转座子，维持基因组稳定性。
+
+**Micro RNA (miRNA)**
+- 1993年,Lee RC等在线虫(C.elegans)中意外地发现了一种定时调控胚胎后期发育的miRNA-lin4,它是一种非编码RNA,长度为22 nt。后续又找到了let-7
+- 不同物种中的let-7基因具有序列保守性,且均可与lin-41基因的3’UTR区域互补 
+
+microRNA的生物合成
+- 由 RNA Pol II 转录 miRNA 基因，产生初级 miRNA
+> 实验证据：
+> - RNA 结构： pri-miRNA 具有 5′ 端的 7-甲基鸟苷帽（m⁷G cap）和 3′ 端的 poly(A) tail，这是 Pol II 转录产物的典型特征
+> - 蛋白结合： RNA Pol II 可以与 miRNA 基因的启动子发生物理结合
+> - 抑制剂实验： miRNA 基因的转录对 α-鹅膏蕈碱（α-amanitin）敏感，而低浓度的 α-amanitin 能够特异性抑制 RNA Pol II
+- 动物： Pol II 转录产生 pri-miRNA，在细胞核内经 Drosha–DGCR8 切割形成 pre-miRNA，由 Exportin-5 运至细胞质，再经 Dicer 切割形成 miRNA 双链，装载至 AGO，移除乘客链，形成成熟 RISC。
+- 植物： Pol II 转录产生 pri-miRNA，在细胞核内经 DCL1–HYL1 两次切割形成 miRNA 双链，经 HEN1 末端甲基化后装载至 AGO，形成成熟 RISC。
+
+miRNA 介导基因沉默的两种机制
+- mRNA 切割：miRNA 与目标 mRNA 高度互补配对，引导具有切割活性的 AGO 蛋白直接切割目标 mRNA，随后切割产物被降解，主要出现在植物中
+- 翻译抑制与 mRNA 降解：miRNA 与目标 mRNA 不完全互补配对，通常通过 seed region 识别靶标，进而：抑制 mRNA 的翻译，减少蛋白质合成；招募去腺苷酸化和去帽相关蛋白，促进 mRNA 降解，而不需要 AGO 直接切割 mRNA。主要出现在动物中。
+  - miRNA-mediated mRNA decay： miRNA–AGO 复合体识别目标 mRNA 并招募 GW182。GW182 干扰 eIF4G 与 PABP 的相互作用，抑制翻译，同时招募 CCR4–NOT 复合体促进去腺苷酸化，随后通过去帽及核酸酶介导的降解实现基因沉默。
+
+> 如何研究miRNA的功能？
+> - miRNA 基因敲除突变体
+> - miRNAs基因过表达突变体
+> - 在内源启动子作用下表达miRNA-resistant targets 
+> - 约半数预测的保守miRNA的靶位点都存在于转录因子的mRNAs中 (转录因子只占基因的 6%)
+
+miRNA的生理功能
+- 在植物中：参与 RNA 引导的 DNA 甲基化（RdDM），诱导**反式作用小干扰 RNA（ta-siRNA）**的产生
+- ta-siRNA来源于TAS 基因产生的非编码 RNA
+- ta-siRNA 的两种产生途径：One-hit pathway,Two-hit pathway
+
+1. 植物 miRNA（Plant miRNAs）
+- 许多 miRNA 通过靶向转录因子的 mRNA，参与细胞分化（Cell differentiation）和发育模式建立（Developmental patterning）。
+- 其他 miRNA 靶向非转录因子基因的 mRNA，可能参与生理过程或应激响应（Stress responses）。
+- dcl1 完全功能缺失突变体表现出胚胎致死表型，说明 miRNA 具有必不可少的生物学功能。
+2. 动物 miRNA（Animal miRNAs）
+- 发育模式建立（Developmental patterning）：
+  - 缺乏 Dicer 的胚胎干细胞（ES cells）仍然能够存活，但无法在体内或体外正常分化。
+  - 同时缺乏母源和合子来源 Dicer 的基因敲除斑马鱼，在发育的前 24 小时内仍能正常建立基本发育模式，但随后无法继续完成形态发生（Morphogenesis）。
+3. 生理功能（Physiological functions）。
+4. 癌症（Cancer）： 参与癌症的发生与发展。
+
+**Long non-coding RNA**
+1. Sense lncRNA（正义链型）
+2. Antisense lncRNA（反义链型）
+3. Bidirectional lncRNA（双向转录型）
+4. Intronic lncRNA（内含子型）
+5. Intergenic lncRNA（基因间型）
+
+![](176.png)
+
+四种功能结构域
+- RNA binding： 通过碱基互补配对结合其他 RNA。
+- Protein binding： 通过特定序列或空间结构结合蛋白质。
+- DNA binding： 通过序列或结构相关的相互作用结合特定 DNA 区域。
+- Conformational switch： 通过改变自身空间构象，调节与其他分子的相互作用。
+
+三种作用模式：
+- Control device： 通过构象变化调节分子间相互作用。
+- Scaffold： 同时结合多个蛋白质，促进功能复合体组装。
+- Guide： 将调控蛋白引导至特定基因组区域，调节基因表达。
+
+生理功能：
+1. 参与基因转录调控（Transcriptional regulation）
+   - 基因特异性调控（Gene-specific regulation）
+   - 基础转录机器调控（Basal transcription machinery）
+   - 顺式调控（cis）与反式调控（trans）
+2. 参与转录后调控（Post-transcriptional regulation）
+   - RNA 剪接（Splicing）
+   - 翻译调控（Translation）
+   - siRNA 引导的基因调控（siRNA-directed gene regulation）
+3. 参与表观遗传调控（Epigenetic regulation）
+   - 基因组印记（Genomic imprinting）
+   - X 染色体失活（X-chromosome inactivation）
+   - 端粒非编码 RNA 介导的调控（Telomeric non-coding RNA
 
 ## DNA损伤修复与人类疾病
 
