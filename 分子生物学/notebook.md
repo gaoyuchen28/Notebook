@@ -3650,3 +3650,85 @@ DNA 修复缺陷导致多种先天性疾病的发生
 ![](169.png)
 
 ![](170.png)
+
+Holliday junction是可以前后移动的
+- 在电镜下的结果是通过几次旋转的得到的
+- 不同的切割犯方法能造成crossover
+
+![](182.png)
+
+重复序列发生同源重组交换，会发生deletioonn（相同方向）或者倒位（相反方向）
+
+![](183.png)
+
+DNA inter-strand cross-link (ICL) repair(范尼可贫血症信号通路)
+- DNA 链间交联会导致两条链异常共价连接
+
+![](184.png)
+
+差一页合成致死
+
+# Gene editing
+
+最早是利用同源重组技术，但是早期技术仍然很难
+
+## Zinc Finger Nuclease (ZFN)
+
+*锌指核酸酶（Zinc-finger nucleases, ZFN）是人工改造的限制性核酸内切酶，利用不同的锌指结构识别特异DNA序列，利用核酸酶切断靶DNA*
+
+锌指结构中每一个α螺旋(一个大沟 with 7个氨基酸)可以特异识别3-4个碱基，人工设计是baseon以下的特异性序列
+
+![](185.png)
+
+构建策略为构建多个人工锌指结构域和FokI核酸酶(融合在每个锌指 DNA 结合结构域的 C 端)，然后在指定区域切断双链，然而FokI一般需要在中间形成dimer才能发挥作用，需要反向放两个Zinc finger,然后中间会有一个5-7 bp的间隔，正好来切
+
+![](186.png)
+
+![](187.png)
+
+除去放核酸酶，还可以放transcriptional regulotory domain调控基因表达
+
+## Transcription activator-like effector (TALE)
+
+TALEN: Transcription Activator-Like Effector+FokI Nuclease fusion protein
+
+TALE中的长度为34aa的重复肽段中的第12、13个氨基酸可以特异识别DNA单个碱基，形成2aa->1bp的特殊coden。利用这个特性可以人工设计识别任意碱基序列的TALE蛋白。
+
+![](188.png)
+
+具体编辑方法和Zinc finger类似：
+
+![](189.png)
+
+特异TALE蛋白与核酸内切酶FokI的融合蛋白可以切割特异识别序列下游9-13bp。切割后造成意外的插入然后移码
+
+### ZFN 与 TALEN 技术比较
+
+| 比较项目 | ZFN（锌指核酸酶） | TALEN（转录激活因子样效应物核酸酶） |
+|---|---|---|
+| DNA 识别特异性与结合亲和力 | 每个 ZFN 至少需要 3 个锌指结构才能提供足够的 DNA 结合亲和力 | 通过 TALE 重复单元中的 RVD 识别 DNA 碱基，具有模块化设计特点 |
+| 识别单元数量 | 通常使用 3 个以上锌指；曾使用 6 个锌指，但特异性可能下降 | 通过增加或改变 TALE 重复单元，可以设计不同长度的 DNA 识别序列 |
+| 设计难度与知识产权 | 相关知识产权保护较严格，有效 ZFN 不易获得 | TALE 识别模块相对容易进行模块化设计和组装，但仍涉及相关专利与授权问题 |
+| 脱靶活性与细胞毒性 | 需要关注非目标 DNA 切割及核酸酶相关细胞毒性 | 同样需要关注脱靶效应及核酸酶相关细胞毒性 |
+| 商业化定制服务 | 定制 ZFN 约 25,000 美元，预制 ZFN 约 12,000 美元；耗时约 2 个月 | 定制 TALEN 约 5,000 美元，哺乳动物细胞验证约 10,000 美元；耗时约 1.5 个月 |
+| 开放资源与实验材料 | Zinc Finger Consortium 和 Addgene 提供开放实验方案、试剂、质粒及细菌菌株 | Addgene 提供 Golden Gate 克隆试剂盒，用于 TALEN 模块化组装 |
+| 开放资源构建成本 | 构建数百个 ZFN 约 5,000 美元；耗时 6 个月至 1 年 | Golden Gate 克隆试剂盒约 350 美元（一次性成本）；耗时约 1 周 |
+| 其他构建方法 | CoDA 方法：单个 ZFN 的组装成本约 600–900 美元；耗时约 1 个月 | — |
+| 模块化组装 | 约 650 美元可构建数百个 ZFN，但并非所有构建体都有效；耗时约 2 个月 | 通过 Golden Gate Assembly 将不同 RVD 模块按照目标 DNA 序列进行组装 |
+
+## CRISPR/Cas system
+
+系统结构：由不连续的重复序列R( repeat) 与长度相似的间区序列S( spacers) 间隔排列而成的CRISPR 簇，前导序列L( leader) 以及一系列CRISPR 相关蛋白基因cas。
+
+CRISPR-CAS 系统的作用机理
+- CRISPR 簇首先转录为长的crRNA前体，然后逐步被加工成小的成熟的crRNA
+-  crRNA 结合相关的Cas 蛋白后，形成crRNA-Cas 蛋白复合体，通过碱基互补配对精确地与目标DNA相结合，随后Cas 蛋白对目标DNA 进行断裂和降解
+- 噬菌体入侵带有双链DNA,先被细菌整合到spacer里面，然后下次发挥作用
+
+![](190.png)
+
+多种CRISPR系统
+- Cas9：制作了crRNA和tracrRNA chimeric的RNA
+  - 两个表达框，一个是Cas蛋白（密码子优化后），U6启动子引导的RNA（组成性表达RNA）
+  - sgRNA的设计：sgRNA（单向导 RNA）**由约 20 nt 的 guide sequence 和 scaffold 两部分组成。Guide sequence 与目标 DNA 序列互补配对，决定靶向特异性；scaffold 形成特定的二级结构，与 Cas9 蛋白结合。Cas9 首先识别 DNA 上的 PAM 序列（SpCas9 通常为 NGG），随后通过 sgRNA 识别相邻的目标 DNA 序列，并在 PAM 上游约 3 bp 处切割 DNA
+- 切割的时候不希望是3的倍数，希望造成移码突变
